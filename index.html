@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <meta name="description" content="Interactive Algorithm Visualizer — sorting, pathfinding, dynamic programming."/>
+  <title>AlgoViz — Algorithm Visualizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <link rel="stylesheet" href="css/animations.css"/>
+</head>
+<body>
+<div id="app">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar__brand">
+      <span class="topbar__logo">⬡</span>
+      <span class="topbar__title">AlgoViz</span>
+    </div>
+    <nav class="topbar__tabs" role="tablist">
+      <button class="tab-btn active" data-category="sorting">Sorting</button>
+      <button class="tab-btn" data-category="pathfinding">Pathfinding</button>
+      <button class="tab-btn" data-category="dp">Dynamic Prog.</button>
+      <button class="tab-btn" data-category="compare">Compare</button>
+    </nav>
+    <div class="topbar__actions">
+      <button class="icon-btn" id="shortcutsBtn" title="Keyboard Shortcuts (?)">⌨</button>
+      <button class="icon-btn" id="saveBtn" title="Save State (Ctrl+S)">💾</button>
+      <button class="icon-btn" id="loadBtn" title="Load State">📂</button>
+      <button class="theme-toggle" id="themeToggle" title="Toggle Theme (T)">
+        <span class="theme-toggle__icon">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- LAYOUT -->
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__header">
+        <h2 class="sidebar__title">Algorithms</h2>
+        <button class="sidebar__collapse" id="sidebarCollapseBtn">‹</button>
+      </div>
+
+      <section class="algo-group" id="group-sorting" data-category="sorting">
+        <h3 class="algo-group__label">Sorting</h3>
+        <ul class="algo-list">
+          <li><button class="algo-btn active" data-algo="bubble">Bubble Sort</button></li>
+          <li><button class="algo-btn" data-algo="selection">Selection Sort</button></li>
+          <li><button class="algo-btn" data-algo="insertion">Insertion Sort</button></li>
+          <li><button class="algo-btn" data-algo="merge">Merge Sort</button></li>
+          <li><button class="algo-btn" data-algo="quick">Quick Sort</button></li>
+          <li><button class="algo-btn" data-algo="heap">Heap Sort</button></li>
+        </ul>
+      </section>
+
+      <section class="algo-group hidden" id="group-pathfinding" data-category="pathfinding">
+        <h3 class="algo-group__label">Pathfinding</h3>
+        <ul class="algo-list">
+          <li><button class="algo-btn active" data-algo="dijkstra">Dijkstra's</button></li>
+          <li><button class="algo-btn" data-algo="astar">A* Search</button></li>
+          <li><button class="algo-btn" data-algo="bfs">BFS</button></li>
+          <li><button class="algo-btn" data-algo="dfs">DFS</button></li>
+        </ul>
+      </section>
+
+      <section class="algo-group hidden" id="group-dp" data-category="dp">
+        <h3 class="algo-group__label">Dynamic Prog.</h3>
+        <ul class="algo-list">
+          <li><button class="algo-btn active" data-algo="fibonacci">Fibonacci</button></li>
+          <li><button class="algo-btn" data-algo="knapsack">0/1 Knapsack</button></li>
+          <li><button class="algo-btn" data-algo="lcs">LCS</button></li>
+        </ul>
+      </section>
+
+      <section class="algo-group hidden" id="group-compare" data-category="compare">
+        <h3 class="algo-group__label">Compare Mode</h3>
+        <div class="compare-selects">
+          <label class="compare-label">Left
+            <select id="compareLeft" class="compare-select">
+              <option value="bubble">Bubble Sort</option>
+              <option value="selection">Selection Sort</option>
+              <option value="insertion">Insertion Sort</option>
+              <option value="merge">Merge Sort</option>
+              <option value="quick">Quick Sort</option>
+            </select>
+          </label>
+          <label class="compare-label">Right
+            <select id="compareRight" class="compare-select">
+              <option value="bubble">Bubble Sort</option>
+              <option value="selection" selected>Selection Sort</option>
+              <option value="insertion">Insertion Sort</option>
+              <option value="merge">Merge Sort</option>
+              <option value="quick">Quick Sort</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <div class="complexity-card" id="complexityCard">
+        <h3 class="complexity-card__title">Complexity</h3>
+        <div class="complexity-row"><span>Time (avg)</span><span id="timeAvg">—</span></div>
+        <div class="complexity-row"><span>Time (best)</span><span id="timeBest">—</span></div>
+        <div class="complexity-row"><span>Time (worst)</span><span id="timeWorst">—</span></div>
+        <div class="complexity-row"><span>Space</span><span id="spaceComp">—</span></div>
+        <div class="complexity-row"><span>Stable</span><span id="stable">—</span></div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+      <!-- SORTING PANEL -->
+      <section class="viz-panel active" id="panel-sorting">
+        <div class="viz-header">
+          <h1 class="viz-title" id="sortingTitle">Bubble Sort</h1>
+          <div class="viz-stats">
+            <span class="stat-badge" id="stepCounter">Step: 0 / 0</span>
+            <span class="stat-badge" id="comparisons">Comparisons: 0</span>
+            <span class="stat-badge" id="swaps">Swaps: 0</span>
+          </div>
+        </div>
+        <div class="sort-controls">
+          <label class="control-label">Array Size
+            <div class="slider-wrap">
+              <input type="range" id="arraySizeSlider" min="5" max="80" value="30" class="slider"/>
+              <span class="slider-val" id="arraySizeVal">30</span>
+            </div>
+          </label>
+          <button class="btn btn--secondary" id="randomizeBtn">⟳ Randomize</button>
+        </div>
+        <div class="sort-viz" id="sortViz"></div>
+        <div class="legend">
+          <span class="legend-item"><span class="legend-dot" style="background:var(--c-compare)"></span>Comparing</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--c-swap)"></span>Swapping</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--c-sorted)"></span>Sorted</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--c-pivot)"></span>Pivot</span>
+        </div>
+      </section>
+
+      <!-- PATHFINDING PANEL -->
+      <section class="viz-panel" id="panel-pathfinding">
+        <div class="viz-header">
+          <h1 class="viz-title" id="pathTitle">Dijkstra's Algorithm</h1>
+          <div class="viz-stats">
+            <span class="stat-badge" id="pathStepCounter">Step: 0 / 0</span>
+            <span class="stat-badge" id="nodesVisited">Visited: 0</span>
+            <span class="stat-badge" id="pathLength">Path: —</span>
+          </div>
+        </div>
+        <div class="path-controls">
+          <span class="path-hint">Click/drag to draw walls. Drag 🟢 or 🔴 to move start/end.</span>
+          <button class="btn btn--secondary" id="clearGridBtn">Clear Grid</button>
+          <button class="btn btn--secondary" id="clearWallsBtn">Clear Walls</button>
+          <button class="btn btn--secondary" id="mazeBtn">Generate Maze</button>
+        </div>
+        <div class="path-viz-wrap">
+          <div class="path-viz" id="pathViz"></div>
+        </div>
+        <div class="legend">
+          <span class="legend-item"><span class="legend-dot" style="background:var(--c-start)"></span>Start</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--c-end)"></span>End</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--c-wall)"></span>Wall</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--c-visited)"></span>Visited</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--c-path)"></span>Path</span>
+        </div>
+      </section>
+
+      <!-- DP PANEL -->
+      <section class="viz-panel" id="panel-dp">
+        <div class="viz-header">
+          <h1 class="viz-title" id="dpTitle">Fibonacci — DP Table</h1>
+          <div class="viz-stats">
+            <span class="stat-badge" id="dpStepCounter">Step: 0 / 0</span>
+            <span class="stat-badge" id="dpAnswer">Answer: —</span>
+          </div>
+        </div>
+        <div class="dp-controls">
+          <label class="control-label" id="dpParamLabel">N =
+            <input type="number" id="dpParam" min="1" max="15" value="8" class="num-input"/>
+          </label>
+          <div id="dpExtraControls"></div>
+        </div>
+        <div class="dp-viz" id="dpViz"></div>
+      </section>
+
+      <!-- COMPARE PANEL -->
+      <section class="viz-panel" id="panel-compare">
+        <div class="viz-header">
+          <h1 class="viz-title">Algorithm Comparison</h1>
+          <div class="viz-stats">
+            <span class="stat-badge" id="compareStepL">Left: —</span>
+            <span class="stat-badge" id="compareStepR">Right: —</span>
+          </div>
+        </div>
+        <div class="compare-viz-wrap">
+          <div class="compare-panel">
+            <h2 class="compare-panel-title" id="compareTitleL">Bubble Sort</h2>
+            <div class="sort-viz" id="compareVizL"></div>
+            <div class="compare-stats">
+              <span id="compareCmpL">Comparisons: 0</span>
+              <span id="compareSwpL">Swaps: 0</span>
+            </div>
+          </div>
+          <div class="compare-divider"></div>
+          <div class="compare-panel">
+            <h2 class="compare-panel-title" id="compareTitleR">Selection Sort</h2>
+            <div class="sort-viz" id="compareVizR"></div>
+            <div class="compare-stats">
+              <span id="compareCmpR">Comparisons: 0</span>
+              <span id="compareSwpR">Swaps: 0</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- RIGHT PANEL -->
+    <aside class="right-panel" id="rightPanel">
+      <div class="right-panel__tabs">
+        <button class="rpanel-tab active" data-rtab="code">Code</button>
+        <button class="rpanel-tab" data-rtab="explain">Explain</button>
+      </div>
+      <div class="rpanel-content active" id="rpanel-code">
+        <pre class="pseudocode__pre" id="pseudocodePre"></pre>
+      </div>
+      <div class="rpanel-content" id="rpanel-explain">
+        <p class="explanation__text" id="explanationText">Select an algorithm and press Play to begin.</p>
+      </div>
+    </aside>
+
+  </div><!-- /.layout -->
+
+  <!-- CONTROL BAR -->
+  <footer class="control-bar">
+    <div class="timeline-wrap">
+      <span class="timeline-label" id="timelineMin">0</span>
+      <input type="range" id="timelineSlider" class="timeline-slider" min="0" max="0" value="0"/>
+      <span class="timeline-label" id="timelineMax">0</span>
+    </div>
+    <div class="playback-btns">
+      <button class="ctrl-btn" id="resetBtn" title="Reset (R)">⏮</button>
+      <button class="ctrl-btn" id="prevStepBtn" title="Prev (←)">⏪</button>
+      <button class="ctrl-btn ctrl-btn--play" id="playPauseBtn" title="Play/Pause (Space)">▶</button>
+      <button class="ctrl-btn" id="nextStepBtn" title="Next (→)">⏩</button>
+    </div>
+    <div class="speed-wrap">
+      <span class="speed-label">Speed</span>
+      <input type="range" id="speedSlider" class="slider slider--speed" min="1" max="10" value="5"/>
+      <span class="speed-val" id="speedVal">5×</span>
+    </div>
+  </footer>
+
+</div><!-- /#app -->
+
+<!-- SHORTCUTS MODAL -->
+<div class="modal-overlay" id="shortcutsModal" hidden>
+  <div class="modal">
+    <div class="modal__header">
+      <h2 class="modal__title">Keyboard Shortcuts</h2>
+      <button class="modal__close" id="modalCloseBtn">✕</button>
+    </div>
+    <div class="modal__body">
+      <table class="shortcuts-table">
+        <thead><tr><th>Key</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>Space</kbd></td><td>Play / Pause</td></tr>
+          <tr><td><kbd>R</kbd></td><td>Reset</td></tr>
+          <tr><td><kbd>→</kbd></td><td>Next Step</td></tr>
+          <tr><td><kbd>←</kbd></td><td>Previous Step</td></tr>
+          <tr><td><kbd>T</kbd></td><td>Toggle Theme</td></tr>
+          <tr><td><kbd>?</kbd></td><td>Shortcuts</td></tr>
+          <tr><td><kbd>Ctrl+S</kbd></td><td>Save State</td></tr>
+          <tr><td><kbd>1–4</kbd></td><td>Switch Tab</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/utils.js"></script>
+<script src="js/algorithms/sorting.js"></script>
+<script src="js/algorithms/pathfinding.js"></script>
+<script src="js/algorithms/dp.js"></script>
+<script src="js/animationEngine.js"></script>
+<script src="js/controls.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

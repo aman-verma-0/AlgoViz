@@ -1,0 +1,137 @@
+/* ============================================================
+   ALGOVIZ — animations.css
+   ============================================================ */
+
+/* ---------- BAR ANIMATIONS ---------- */
+@keyframes bar-spawn {
+  from { transform: scaleY(0); opacity: 0; }
+  to   { transform: scaleY(1); opacity: 1; }
+}
+.bar { animation: bar-spawn .3s ease both; }
+
+@keyframes bar-swap-left {
+  0%   { transform: translateX(0) scaleY(1); }
+  40%  { transform: translateX(-60%) scaleY(1.05); background: var(--c-swap); }
+  100% { transform: translateX(0) scaleY(1); }
+}
+@keyframes bar-swap-right {
+  0%   { transform: translateX(0) scaleY(1); }
+  40%  { transform: translateX(60%) scaleY(1.05); background: var(--c-swap); }
+  100% { transform: translateX(0) scaleY(1); }
+}
+.bar.anim-swap-left  { animation: bar-swap-left .25s ease; }
+.bar.anim-swap-right { animation: bar-swap-right .25s ease; }
+
+@keyframes bar-compare-pulse {
+  0%, 100% { box-shadow: none; }
+  50%       { box-shadow: 0 0 10px var(--c-compare); }
+}
+.bar.anim-compare { animation: bar-compare-pulse .3s ease; }
+
+@keyframes bar-sorted-glow {
+  from { box-shadow: 0 0 12px var(--c-sorted), 0 0 24px rgba(34,197,94,.4); }
+  to   { box-shadow: none; }
+}
+.bar.sorted { animation: bar-sorted-glow .6s ease forwards; }
+
+/* ---------- CELL ANIMATIONS (pathfinding) ---------- */
+@keyframes cell-visit {
+  0%   { transform: scale(0) rotate(-30deg); background: var(--c-compare); border-radius: 50%; }
+  50%  { transform: scale(1.2) rotate(0); }
+  100% { transform: scale(1); background: var(--c-visited); border-radius: 2px; }
+}
+.cell.visited { animation: cell-visit .4s ease forwards; }
+
+@keyframes cell-path {
+  0%   { transform: scale(0.5); background: var(--c-compare); }
+  60%  { transform: scale(1.15); }
+  100% { transform: scale(1); background: var(--c-path); }
+}
+.cell.path { animation: cell-path .35s ease forwards; }
+
+@keyframes cell-wall-in {
+  0%   { transform: scale(0); }
+  60%  { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+.cell.wall { animation: cell-wall-in .2s ease forwards; }
+
+/* ---------- DP TABLE ANIMATIONS ---------- */
+@keyframes dp-cell-fill {
+  0%   { transform: scale(.7); opacity: 0; }
+  60%  { transform: scale(1.08); }
+  100% { transform: scale(1); opacity: 1; }
+}
+.dp-table td.dp-active { animation: dp-cell-fill .3s ease forwards; }
+
+@keyframes dp-dep-pulse {
+  0%, 100% { box-shadow: none; }
+  50%       { box-shadow: 0 0 8px var(--c-compare); }
+}
+.dp-table td.dp-dependency { animation: dp-dep-pulse .5s ease infinite; }
+
+/* ---------- PANEL TRANSITIONS ---------- */
+@keyframes panel-fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.viz-panel.active { animation: panel-fade-in .3s ease; }
+
+/* ---------- SIDEBAR COLLAPSE ---------- */
+.sidebar { transition: padding .3s ease; }
+.layout.sidebar-collapsed .sidebar { padding: .8rem .2rem; }
+
+/* ---------- GLOW PULSE (play button) ---------- */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 8px var(--accent-glow); }
+  50%       { box-shadow: 0 0 20px var(--accent-glow), 0 0 40px var(--accent-glow); }
+}
+.ctrl-btn--play.playing { animation: glow-pulse 1.5s ease infinite; }
+
+/* ---------- STAT BADGE UPDATE ---------- */
+@keyframes badge-pop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.15); color: var(--accent-light); }
+  100% { transform: scale(1); }
+}
+.stat-badge.pop { animation: badge-pop .25s ease; }
+
+/* ---------- ALGO BTN ACTIVE SHINE ---------- */
+@keyframes btn-shine {
+  from { background-position: -200% center; }
+  to   { background-position: 200% center; }
+}
+.algo-btn.active {
+  background-size: 200% auto;
+  background-image: linear-gradient(90deg, var(--accent-dark) 0%, var(--accent) 50%, var(--accent-dark) 100%);
+  animation: btn-shine 3s linear infinite;
+}
+
+/* ---------- THEME TOGGLE SPIN ---------- */
+@keyframes theme-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.theme-toggle.spin .theme-toggle__icon { animation: theme-spin .4s ease; }
+
+/* ---------- TOAST ANIMATION ---------- */
+@keyframes toast-bounce {
+  0%   { transform: translateX(-50%) translateY(0); }
+  30%  { transform: translateX(-50%) translateY(-4px); }
+  60%  { transform: translateX(-50%) translateY(2px); }
+  100% { transform: translateX(-50%) translateY(0); }
+}
+.toast.show { animation: toast-bounce .4s ease; }
+
+/* ---------- HERO LOGO PULSE ---------- */
+@keyframes logo-glow {
+  0%, 100% { text-shadow: 0 0 8px var(--accent-glow); }
+  50%       { text-shadow: 0 0 20px var(--accent-glow), 0 0 40px var(--accent-glow); }
+}
+.topbar__logo { animation: logo-glow 2.5s ease infinite; }
+
+/* ---------- PROGRESS FILL ---------- */
+@keyframes progress-fill {
+  from { width: 0; }
+}
+.timeline-slider { position: relative; }
